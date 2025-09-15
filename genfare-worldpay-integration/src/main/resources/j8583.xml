@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE j8583-config PUBLIC "-//J8583//DTD CONFIG 1.0//EN" "http://j8583.sourceforge.net/j8583.dtd">
+
+<!--
+    ISO 8583 Message Configuration for Genfare-Worldpay Integration
+    
+    This configuration defines the field structure for ISO 8583 messages used in
+    payment processing between Genfare systems and Worldpay.
+    
+    Message Types:
+    - 0100: Authorization Request
+    - 0110: Authorization Response
+    - 0200: Financial Transaction Request
+    - 0210: Financial Transaction Response
+    - 0420: Reversal Request
+    - 0430: Reversal Response
+-->
+
+<j8583-config>
+    
+    <!-- Authorization Request Template (0100) -->
+    <template type="0100">
+        <field num="2" type="BINARY" length="19"/>    <!-- Primary Account Number -->
+        <field num="3" type="NUMERIC" length="6"/>   <!-- Processing Code -->
+        <field num="4" type="NUMERIC" length="12"/>  <!-- Transaction Amount -->
+        <field num="7" type="NUMERIC" length="10"/>  <!-- Transmission Date/Time -->
+        <field num="11" type="NUMERIC" length="6"/>  <!-- System Trace Audit Number -->
+        <field num="12" type="NUMERIC" length="6"/>  <!-- Local Transaction Time -->
+        <field num="13" type="NUMERIC" length="4"/>  <!-- Local Transaction Date -->
+        <field num="14" type="NUMERIC" length="4"/>  <!-- Card Expiration Date -->
+        <field num="18" type="NUMERIC" length="4"/>  <!-- Merchant Category Code -->
+        <field num="22" type="NUMERIC" length="4"/>  <!-- Point of Service Entry Mode -->
+        <field num="25" type="NUMERIC" length="2"/>  <!-- Point of Service Condition Code -->
+        <field num="32" type="BINARY" length="11"/>  <!-- Acquiring Institution ID -->
+        <field num="37" type="ALPHA" length="12"/>   <!-- Retrieval Reference Number -->
+        <field num="41" type="ALPHA" length="15"/>   <!-- Card Acceptor Terminal ID -->
+        <field num="42" type="ALPHA" length="15"/>   <!-- Card Acceptor ID Code -->
+        <field num="43" type="ALPHA" length="40"/>   <!-- Card Acceptor Name/Location -->
+        <field num="49" type="NUMERIC" length="3"/>  <!-- Transaction Currency Code -->
+        <field num="54" type="BINARY" length="120"/> <!-- Additional Amounts -->
+        <field num="60" type="BINARY" length="999"/> <!-- Reserved for Private Use -->
+        <field num="61" type="BINARY" length="999"/> <!-- Reserved for Private Use -->
+        <field num="62" type="BINARY" length="999"/> <!-- Reserved for Private Use -->
+        <field num="120" type="BINARY" length="999"/><!-- Reserved for Private Use -->
+    </template>
+    
+    <!-- Financial Transaction Request Template (0200) -->
+    <template type="0200">
+        <field num="2" type="BINARY" length="19"/>    <!-- Primary Account Number -->
+        <field num="3" type="NUMERIC" length="6"/>   <!-- Processing Code -->
+        <field num="4" type="NUMERIC" length="12"/>  <!-- Transaction Amount -->
+        <field num="7" type="NUMERIC" length="10"/>  <!-- Transmission Date/Time -->
+        <field num="11" type="NUMERIC" length="6"/>  <!-- System Trace Audit Number -->
+        <field num="12" type="NUMERIC" length="6"/>  <!-- Local Transaction Time -->
+        <field num="13" type="NUMERIC" length="4"/>  <!-- Local Transaction Date -->
+        <field num="14" type="NUMERIC" length="4"/>  <!-- Card Expiration Date -->
+        <field num="18" type="NUMERIC" length="4"/>  <!-- Merchant Category Code -->
+        <field num="22" type="NUMERIC" length="4"/>  <!-- Point of Service Entry Mode -->
+        <field num="25" type="NUMERIC" length="2"/>  <!-- Point of Service Condition Code -->
+        <field num="32" type="BINARY" length="11"/>  <!-- Acquiring Institution ID -->
+        <field num="37" type="ALPHA" length="12"/>   <!-- Retrieval Reference Number -->
+        <field num="41" type="ALPHA" length="15"/>   <!-- Card Acceptor Terminal ID -->
+        <field num="42" type="ALPHA" length="15"/>   <!-- Card Acceptor ID Code -->
+        <field num="43" type="ALPHA" length="40"/>   <!-- Card Acceptor Name/Location -->
+        <field num="49" type="NUMERIC" length="3"/>  <!-- Transaction Currency Code -->
+        <field num="54" type="BINARY" length="120"/> <!-- Additional Amounts -->
+        <field num="60" type="BINARY" length="999"/> <!-- Reserved for Private Use -->
+        <field num="61" type="BINARY" length="999"/> <!-- Reserved for Private Use -->
+        <field num="62" type="BINARY" length="999"/> <!-- Reserved for Private Use -->
+        <field num="120" type="BINARY" length="999"/><!-- Reserved for Private Use -->
+    </template>
+   
+    <!-- Reversal Request Template (0420) -->
+    <template type="0420">
+        <field num="2" type="BINARY" length="19"/>    <!-- Primary Account Number -->
+        <field num="3" type="NUMERIC" length="6"/>   <!-- Processing Code -->
+        <field num="4" type="NUMERIC" length="12"/>  <!-- Transaction Amount -->
+        <field num="7" type="NUMERIC" length="10"/>  <!-- Transmission Date/Time -->
+        <field num="11" type="NUMERIC" length="6"/>  <!-- System Trace Audit Number -->
+        <field num="12" type="NUMERIC" length="6"/>  <!-- Local Transaction Time -->
+        <field num="13" type="NUMERIC" length="4"/>  <!-- Local Transaction Date -->
+        <field num="14" type="NUMERIC" length="4"/>  <!-- Card Expiration Date -->
+        <field num="18" type="NUMERIC" length="4"/>  <!-- Merchant Category Code -->
+        <field num="22" type="NUMERIC" length="4"/>  <!-- Point of Service Entry Mode -->
+        <field num="25" type="NUMERIC" length="2"/>  <!-- Point of Service Condition Code -->
+        <field num="32" type="BINARY" length="11"/>  <!-- Acquiring Institution ID -->
+        <field num="37" type="ALPHA" length="12"/>   <!-- Retrieval Reference Number -->
+         <field num="39" type="ALPHA" length="2"/>   <!-- Response Code -->
+        <field num="41" type="ALPHA" length="15"/>   <!-- Card Acceptor Terminal ID -->
+        <field num="42" type="ALPHA" length="15"/>   <!-- Card Acceptor ID Code -->
+        <field num="43" type="ALPHA" length="40"/>   <!-- Card Acceptor Name/Location -->
+        <field num="49" type="NUMERIC" length="3"/>  <!-- Transaction Currency Code -->
+        <field num="54" type="BINARY" length="120"/> <!-- Additional Amounts -->
+        <field num="60" type="BINARY" length="999"/> <!-- Reserved for Private Use -->
+        <field num="61" type="BINARY" length="999"/> <!-- Reserved for Private Use -->
+        <field num="62" type="BINARY" length="999"/> <!-- Reserved for Private Use -->
+        <field num="63" type="ALPHA" length="2"/>    <!-- Network Management Information Code -->
+        <field num="90" type="NUMERIC" length="42"/> <!-- Original Data Elements -->
+        <field num="120" type="BINARY" length="999"/><!-- Reserved for Private Use -->
+    </template>
+    
+    <!-- Authorization Request Parser (0100) -->
+    <parse type="0100">
+        <field num="2" type="BINARY" length="9"/>     <!-- Primary Account Number -->
+        <field num="3" type="NUMERIC" length="6"/>    <!-- Processing Code -->
+        <field num="4" type="NUMERIC" length="12"/>   <!-- Transaction Amount -->
+        <field num="7" type="NUMERIC" length="10"/>   <!-- Transmission Date/Time -->
+        <field num="11" type="NUMERIC" length="6"/>   <!-- System Trace Audit Number -->
+        <field num="12" type="NUMERIC" length="6"/>   <!-- Local Transaction Time -->
+        <field num="13" type="NUMERIC" length="4"/>   <!-- Local Transaction Date -->
+        <field num="14" type="NUMERIC" length="4"/>   <!-- Card Expiration Date -->
+        <field num="18" type="NUMERIC" length="4"/>   <!-- Merchant Category Code -->
+        <field num="22" type="NUMERIC" length="4"/>   <!-- Point of Service Entry Mode -->
+        <field num="25" type="NUMERIC" length="2"/>   <!-- Point of Service Condition Code -->
+        <field num="32" type="BINARY" length="6"/>    <!-- Acquiring Institution ID -->
+        <field num="37" type="ALPHA" length="12"/>    <!-- Retrieval Reference Number -->
+        <field num="41" type="ALPHA" length="15"/>    <!-- Card Acceptor Terminal ID -->
+        <field num="42" type="ALPHA" length="15"/>    <!-- Card Acceptor ID Code -->
+        <field num="43" type="ALPHA" length="40"/>    <!-- Card Acceptor Name/Location -->
+        <field num="49" type="NUMERIC" length="3"/>   <!-- Transaction Currency Code -->
+        <field num="54" type="BINARY" length="22"/>  <!-- Additional Amounts -->
+        <field num="60" type="BINARY" length="38"/>  <!-- Reserved for Private Use -->
+        <field num="61" type="BINARY" length="8"/>  <!-- Reserved for Private Use -->
+        <field num="62" type="BINARY" length="24"/>   <!-- Reserved for Private Use -->
+        <field num="120" type="BINARY" length="11"/> <!-- Reserved for Private Use -->
+    </parse>
+    
+    <!-- Authorization Response Parser (0110) -->
+    <parse type="0110">
+        <field num="2" type="BINARY" length="9"/>     <!-- Primary Account Number -->
+        <field num="3" type="NUMERIC" length="6"/>    <!-- Processing Code -->
+        <field num="4" type="NUMERIC" length="12"/>   <!-- Transaction Amount -->
+        <field num="7" type="NUMERIC" length="10"/>   <!-- Transmission Date/Time -->
+        <field num="11" type="NUMERIC" length="6"/>   <!-- System Trace Audit Number -->
+        <field num="12" type="NUMERIC" length="6"/>   <!-- Local Transaction Time -->
+        <field num="13" type="NUMERIC" length="4"/>   <!-- Local Transaction Date -->
+        <field num="14" type="NUMERIC" length="4"/>   <!-- Card Expiration Date -->
+        <field num="15" type="NUMERIC" length="4"/>   <!-- Settlement Date -->
+        <field num="18" type="NUMERIC" length="4"/>   <!-- Merchant Category Code -->
+        <field num="19" type="NUMERIC" length="3"/>   <!-- Acquiring Country Code -->
+        <field num="22" type="NUMERIC" length="4"/>   <!-- Point of Service Entry Mode -->
+        <field num="32" type="BINARY" length="6"/>    <!-- Acquiring Institution ID -->
+        <field num="37" type="ALPHA" length="12"/>    <!-- Retrieval Reference Number -->
+        <field num="38" type="ALPHA" length="6"/>     <!-- Authorization ID Response -->
+        <field num="39" type="ALPHA" length="2"/>     <!-- Response Code -->
+        <field num="41" type="ALPHA" length="15"/>    <!-- Card Acceptor Terminal ID -->
+        <field num="42" type="ALPHA" length="15"/>    <!-- Card Acceptor ID Code -->
+        <field num="43" type="ALPHA" length="40"/>    <!-- Card Acceptor Name/Location -->
+        <field num="44" type="LLLVAR" length="12"/>   <!-- Additional Response Data -->
+        <field num="49" type="NUMERIC" length="3"/>   <!-- Transaction Currency Code -->
+        <field num="59" type="LLLVAR" length="999"/>  <!-- Echo Data -->
+        <field num="60" type="LLLVAR" length="999"/>  <!-- Reserved for Private Use -->
+        <field num="61" type="LLLVAR" length="999"/>  <!-- Reserved for Private Use -->
+        <field num="62" type="BINARY" length="35"/>   <!-- Reserved for Private Use -->
+        <field num="123" type="ALPHA" length="15"/>   <!-- Receipt Data -->
+    </parse>
+    
+    <!-- Financial Transaction Request Parser (0200) -->
+    <parse type="0200">
+        <field num="2" type="BINARY" length="9"/>    <!-- Primary Account Number -->
+        <field num="3" type="NUMERIC" length="6"/>   <!-- Processing Code -->
+        <field num="4" type="NUMERIC" length="12"/>  <!-- Transaction Amount -->
+        <field num="7" type="NUMERIC" length="10"/>  <!-- Transmission Date/Time -->
+        <field num="11" type="NUMERIC" length="6"/>  <!-- System Trace Audit Number -->
+        <field num="12" type="NUMERIC" length="6"/>  <!-- Local Transaction Time -->
+        <field num="13" type="NUMERIC" length="4"/>  <!-- Local Transaction Date -->
+        <field num="14" type="NUMERIC" length="4"/>  <!-- Card Expiration Date -->
+        <field num="18" type="NUMERIC" length="4"/>  <!-- Merchant Category Code -->
+        <field num="22" type="NUMERIC" length="4"/>  <!-- Point of Service Entry Mode -->
+        <field num="25" type="NUMERIC" length="2"/>  <!-- Point of Service Condition Code -->
+        <field num="32" type="BINARY" length="6"/>  <!-- Acquiring Institution ID -->
+        <field num="37" type="ALPHA" length="12"/>   <!-- Retrieval Reference Number -->
+        <field num="41" type="ALPHA" length="15"/>   <!-- Card Acceptor Terminal ID -->
+        <field num="42" type="ALPHA" length="15"/>   <!-- Card Acceptor ID Code -->
+        <field num="43" type="ALPHA" length="40"/>   <!-- Card Acceptor Name/Location -->
+        <field num="49" type="NUMERIC" length="3"/>  <!-- Transaction Currency Code -->
+        <field num="54" type="BINARY" length="22"/> <!-- Additional Amounts -->
+        <field num="60" type="BINARY" length="38"/> <!-- Reserved for Private Use -->
+        <field num="61" type="BINARY" length="8"/> <!-- Reserved for Private Use -->
+        <field num="62" type="BINARY" length="24"/> <!-- Reserved for Private Use -->
+        <field num="120" type="BINARY" length="11"/><!-- Reserved for Private Use -->
+    </parse>    
+    
+    <!-- Financial Transaction Response Parser (0210) -->
+    <parse type="0210">
+        <field num="2" type="BINARY" length="9"/>     <!-- Primary Account Number -->
+        <field num="3" type="NUMERIC" length="6"/>    <!-- Processing Code -->
+        <field num="4" type="NUMERIC" length="12"/>   <!-- Transaction Amount -->
+        <field num="7" type="NUMERIC" length="10"/>   <!-- Transmission Date/Time -->
+        <field num="11" type="NUMERIC" length="6"/>   <!-- System Trace Audit Number -->
+        <field num="12" type="NUMERIC" length="6"/>   <!-- Local Transaction Time -->
+        <field num="13" type="NUMERIC" length="4"/>   <!-- Local Transaction Date -->
+        <field num="14" type="NUMERIC" length="4"/>   <!-- Card Expiration Date -->
+        <field num="15" type="NUMERIC" length="4"/>   <!-- Settlement Date -->
+        <field num="18" type="NUMERIC" length="4"/>   <!-- Merchant Category Code -->
+        <field num="19" type="NUMERIC" length="3"/>   <!-- Acquiring Country Code -->
+        <field num="22" type="NUMERIC" length="4"/>   <!-- Point of Service Entry Mode -->
+        <field num="25" type="NUMERIC" length="2"/>   <!-- Point of Service Condition Code -->
+        <field num="32" type="BINARY" length="6"/>    <!-- Acquiring Institution ID -->
+        <field num="37" type="ALPHA" length="12"/>    <!-- Retrieval Reference Number -->
+        <field num="38" type="ALPHA" length="6"/>     <!-- Authorization ID Response -->
+        <field num="39" type="ALPHA" length="2"/>     <!-- Response Code -->
+        <field num="41" type="ALPHA" length="15"/>    <!-- Card Acceptor Terminal ID -->
+        <field num="42" type="ALPHA" length="15"/>    <!-- Card Acceptor ID Code -->
+        <field num="43" type="ALPHA" length="40"/>    <!-- Card Acceptor Name/Location -->
+        <field num="44" type="LLLVAR" length="12"/>   <!-- Additional Response Data -->
+        <field num="49" type="NUMERIC" length="3"/>   <!-- Transaction Currency Code -->
+        <field num="59" type="LLLVAR" length="999"/>  <!-- Echo Data -->
+        <field num="60" type="LLLVAR" length="999"/>  <!-- Reserved for Private Use -->
+        <field num="61" type="LLLVAR" length="999"/>  <!-- Reserved for Private Use -->
+        <field num="62" type="BINARY" length="35"/>   <!-- Reserved for Private Use -->
+        <field num="123" type="ALPHA" length="15"/>   <!-- Receipt Data -->
+    </parse>
+    
+    <!-- Reversal Response Parser (0430) -->
+    <parse type="0430">
+        <field num="2" type="BINARY" length="9"/>     <!-- Primary Account Number -->
+        <field num="3" type="NUMERIC" length="6"/>    <!-- Processing Code -->
+        <field num="4" type="NUMERIC" length="12"/>   <!-- Transaction Amount -->
+        <field num="7" type="NUMERIC" length="10"/>   <!-- Transmission Date/Time -->
+        <field num="11" type="NUMERIC" length="6"/>   <!-- System Trace Audit Number -->
+        <field num="12" type="NUMERIC" length="6"/>   <!-- Local Transaction Time -->
+        <field num="13" type="NUMERIC" length="4"/>   <!-- Local Transaction Date -->
+        <field num="15" type="NUMERIC" length="4"/>   <!-- Settlement Date -->
+        <field num="18" type="NUMERIC" length="4"/>   <!-- Merchant Category Code -->
+        <field num="19" type="NUMERIC" length="3"/>   <!-- Acquiring Country Code -->
+        <field num="22" type="NUMERIC" length="4"/>   <!-- Point of Service Entry Mode -->
+        <field num="25" type="NUMERIC" length="2"/>   <!-- Point of Service Condition Code -->
+        <field num="32" type="BINARY" length="6"/>    <!-- Acquiring Institution ID -->
+        <field num="37" type="ALPHA" length="12"/>    <!-- Retrieval Reference Number -->
+        <field num="38" type="ALPHA" length="6"/>     <!-- Authorization ID Response -->
+        <field num="39" type="ALPHA" length="2"/>     <!-- Response Code -->
+        <field num="41" type="ALPHA" length="15"/>    <!-- Card Acceptor Terminal ID -->
+        <field num="42" type="ALPHA" length="15"/>    <!-- Card Acceptor ID Code -->
+        <field num="43" type="ALPHA" length="40"/>    <!-- Card Acceptor Name/Location -->
+        <field num="44" type="LLLVAR" length="12"/>   <!-- Additional Response Data -->
+        <field num="49" type="NUMERIC" length="3"/>   <!-- Transaction Currency Code -->
+        <field num="59" type="LLLVAR" length="999"/>  <!-- Echo Data -->
+        <field num="60" type="LLLVAR" length="999"/>  <!-- Reserved for Private Use -->
+        <field num="61" type="LLLVAR" length="999"/>  <!-- Reserved for Private Use -->
+        <field num="62" type="BINARY" length="35"/>   <!-- Reserved for Private Use -->
+        <field num="63" type="ALPHA" length="2"/>     <!-- Network Management Information Code -->
+        <field num="90" type="NUMERIC" length="42"/>  <!-- Original Data Elements -->
+        <field num="123" type="ALPHA" length="15"/>   <!-- Receipt Data -->
+    </parse>
+    
+</j8583-config>
+        
